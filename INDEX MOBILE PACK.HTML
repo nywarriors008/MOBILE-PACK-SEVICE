@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Package Management Service - Complete Package Management Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #06b6d4 100%);
+        }
+        
+        .service-card {
+            background: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #1e40af;
+            border: 2px solid #1e40af;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #1e40af;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-input {
+            background: white;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .pricing-card {
+            background: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #3b82f6;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #3b82f6;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .step-indicator {
+            background: #f3f4f6;
+            border: 3px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .step-indicator.active {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: white;
+        }
+        
+        .step-indicator.completed {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+        
+        .modal {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .package-icon {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .success-animation {
+            animation: successPulse 0.6s ease-in-out;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white bg-opacity-40 backdrop-blur-md shadow-lg fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">📦</span>
+                    </div>
+                    <div>
+                        <div class="text-gray-900 font-bold text-xl">Mobile Package Management Service</div>
+                        <div class="text-gray-500 text-xs">Complete Package Solutions</div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Services</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Pricing</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+                    <button onclick="openServiceModal('package-mailing')" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">Get Started</button>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-blue-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center justify-center text-white relative overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="floating-animation">
+                <div class="text-8xl mb-8">📦</div>
+                <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    Complete <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Package</span> Solutions
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed opacity-90">
+                    Professional package mailing, virtual mailbox services, shipping labels, and mail forwarding - all in one secure platform.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="openServiceModal('package-mailing')" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-all transform hover:scale-105 flex items-center space-x-2">
+                        <span>📮</span>
+                        <span>Start Mailing</span>
+                    </button>
+                    <button onclick="openServiceModal('virtual-mailbox')" class="bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg border border-white border-opacity-30 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-30 transition-all flex items-center space-x-2">
+                        <span>📬</span>
+                        <span>Virtual Mailbox</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-10 w-20 h-20 bg-white bg-opacity-10 rounded-full floating-animation" style="animation-delay: -2s;"></div>
+        <div class="absolute bottom-20 right-10 w-16 h-16 bg-white bg-opacity-10 rounded-full floating-animation" style="animation-delay: -4s;"></div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Comprehensive package management solutions designed for individuals and businesses worldwide.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Package Mailing Service -->
+                <div class="service-card p-8 rounded-2xl fade-in">
+                    <div class="text-6xl mb-6 text-center">📮</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Package Mailing</h3>
+                    <p class="text-gray-600 mb-6 text-center leading-relaxed">Send packages worldwide with tracking, insurance, and delivery confirmation.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Global Shipping
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Real-time Tracking
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Insurance Coverage
+                        </li>
+                    </ul>
+                    <button onclick="openServiceModal('package-mailing')" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full">Start Mailing</button>
+                </div>
+                
+                <!-- Virtual Mailbox -->
+                <div class="service-card p-8 rounded-2xl fade-in">
+                    <div class="text-6xl mb-6 text-center">📬</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Virtual Mailbox</h3>
+                    <p class="text-gray-600 mb-6 text-center leading-relaxed">Get a prestigious business address with mail scanning and forwarding services.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Business Address
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Mail Scanning
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Auto-Forwarding
+                        </li>
+                    </ul>
+                    <button onclick="openServiceModal('virtual-mailbox')" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full">Get Mailbox</button>
+                </div>
+                
+                <!-- Shipping Labels -->
+                <div class="service-card p-8 rounded-2xl fade-in">
+                    <div class="text-6xl mb-6 text-center">🏷️</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Shipping Labels</h3>
+                    <p class="text-gray-600 mb-6 text-center leading-relaxed">Purchase discounted shipping labels for all major carriers with instant printing.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Discounted Rates
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            All Major Carriers
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Instant Download
+                        </li>
+                    </ul>
+                    <button onclick="openServiceModal('shipping-labels')" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full">Buy Labels</button>
+                </div>
+                
+                <!-- Mail Transfer -->
+                <div class="service-card p-8 rounded-2xl fade-in">
+                    <div class="text-6xl mb-6 text-center">📤</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Mail Transfer</h3>
+                    <p class="text-gray-600 mb-6 text-center leading-relaxed">Forward your mail to any address worldwide with secure handling and tracking.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Secure Handling
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Global Forwarding
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Flexible Scheduling
+                        </li>
+                    </ul>
+                    <button onclick="openServiceModal('mail-transfer')" class="btn-primary text-white px-6 py-3 rounded-lg font-medium w-full">Setup Transfer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Simple Pricing</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Transparent pricing with no hidden fees. Choose the plan that fits your needs.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="pricing-card p-8 rounded-2xl shadow-lg fade-in">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Basic</h3>
+                        <div class="text-4xl font-black text-blue-600 mb-2">$19<span class="text-lg text-gray-500">/month</span></div>
+                        <p class="text-gray-600">Perfect for individuals</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>5 packages per month</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Virtual mailbox</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Basic tracking</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Email support</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('basic')" class="btn-secondary w-full px-6 py-3 rounded-lg font-semibold">Choose Basic</button>
+                </div>
+                
+                <!-- Professional Plan -->
+                <div class="pricing-card featured p-8 rounded-2xl shadow-lg fade-in pt-12">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Professional</h3>
+                        <div class="text-4xl font-black text-blue-600 mb-2">$49<span class="text-lg text-gray-500">/month</span></div>
+                        <p class="text-gray-600">Best for small businesses</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>25 packages per month</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Premium virtual mailbox</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Advanced tracking & analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>API access</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('professional')" class="btn-primary text-white w-full px-6 py-3 rounded-lg font-semibold">Choose Professional</button>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="pricing-card p-8 rounded-2xl shadow-lg fade-in">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                        <div class="text-4xl font-black text-blue-600 mb-2">$99<span class="text-lg text-gray-500">/month</span></div>
+                        <p class="text-gray-600">For large organizations</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Unlimited packages</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Multiple virtual mailboxes</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Custom integrations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Dedicated account manager</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Priority email support</span>
+                        </li>
+                    </ul>
+                    <button onclick="selectPlan('enterprise')" class="btn-secondary w-full px-6 py-3 rounded-lg font-semibold">Choose Enterprise</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Get In Touch</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Have questions about our services? Our team is here to help you find the perfect package solution.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="form-container p-8 rounded-2xl shadow-lg">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Contact Information -->
+                        <div class="fade-in">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900">Email</div>
+                                        <div class="text-gray-600">support@mobilepackageservice.com</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900">Hours</div>
+                                        <div class="text-gray-600">Mon-Fri: 8AM-8PM EST</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Message Form -->
+                        <div class="fade-in">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Send us a message</h3>
+                            <form id="contact-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                                    <input type="text" name="name" class="form-input w-full px-3 py-2 rounded-lg" placeholder="Your name" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" name="email" class="form-input w-full px-3 py-2 rounded-lg" placeholder="your@email.com" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Service Interest</label>
+                                    <select name="service" class="form-input w-full px-3 py-2 rounded-lg" required>
+                                        <option value="">Select a service</option>
+                                        <option value="package-mailing">Package Mailing</option>
+                                        <option value="virtual-mailbox">Virtual Mailbox</option>
+                                        <option value="shipping-labels">Shipping Labels</option>
+                                        <option value="mail-transfer">Mail Transfer</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                    <textarea name="message" rows="3" class="form-input w-full px-3 py-2 rounded-lg" placeholder="Tell us about your needs..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold w-full">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Service Modal -->
+    <div id="service-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <div class="p-8">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 id="modal-title" class="text-3xl font-bold text-gray-900">Service Request</h2>
+                        <p id="modal-subtitle" class="text-gray-600 mt-2">Complete the form below to get started</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Progress Steps -->
+                <div class="flex items-center justify-center mb-8">
+                    <div class="flex items-center space-x-4">
+                        <div class="step-indicator active w-10 h-10 rounded-full flex items-center justify-center font-bold">1</div>
+                        <div class="w-16 h-1 bg-gray-200"></div>
+                        <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold">2</div>
+                        <div class="w-16 h-1 bg-gray-200"></div>
+                        <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center font-bold">3</div>
+                    </div>
+                </div>
+                
+                <!-- Step 1: Service Details -->
+                <div id="step-1" class="step-content">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Service Details</h3>
+                    <form id="service-form" class="space-y-6">
+                        <div id="service-specific-fields">
+                            <!-- Dynamic fields will be inserted here -->
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="button" onclick="nextStep()" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">Next Step</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 2: Customer Information -->
+                <div id="step-2" class="step-content hidden">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Customer Information</h3>
+                    <form id="customer-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                <input type="text" name="firstName" class="form-input w-full px-4 py-3 rounded-lg" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" name="lastName" class="form-input w-full px-4 py-3 rounded-lg" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" name="email" class="form-input w-full px-4 py-3 rounded-lg" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" name="phone" class="form-input w-full px-4 py-3 rounded-lg" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Address Line 1 *</label>
+                            <input type="text" name="address1" class="form-input w-full px-4 py-3 rounded-lg" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Address Line 2</label>
+                            <input type="text" name="address2" class="form-input w-full px-4 py-3 rounded-lg">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">City *</label>
+                                <input type="text" name="city" class="form-input w-full px-4 py-3 rounded-lg" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">State/Province *</label>
+                                <input type="text" name="state" class="form-input w-full px-4 py-3 rounded-lg" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">ZIP/Postal Code *</label>
+                                <input type="text" name="zipCode" class="form-input w-full px-4 py-3 rounded-lg" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Country *</label>
+                            <select name="country" class="form-input w-full px-4 py-3 rounded-lg" required>
+                                <option value="">Select Country</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="AU">Australia</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                                <option value="JP">Japan</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button type="button" onclick="prevStep()" class="btn-secondary px-8 py-3 rounded-lg font-semibold">Previous</button>
+                            <button type="button" onclick="nextStep()" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">Next Step</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 3: Payment -->
+                <div id="step-3" class="step-content hidden">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Payment Information</h3>
+                    
+                    <!-- Order Summary -->
+                    <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                        <h4 class="font-semibold text-gray-900 mb-4">Order Summary</h4>
+                        <div id="order-summary" class="space-y-2">
+                            <!-- Dynamic order summary will be inserted here -->
+                        </div>
+                        <div class="border-t pt-4 mt-4">
+                            <div class="flex justify-between items-center font-bold text-lg">
+                                <span>Total:</span>
+                                <span id="total-amount" class="text-blue-600">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="payment-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition-colors">
+                                    <input type="radio" name="paymentMethod" value="credit-card" class="mr-3" checked>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-2xl">💳</span>
+                                        <span>Credit Card</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition-colors">
+                                    <input type="radio" name="paymentMethod" value="paypal" class="mr-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-2xl">🅿️</span>
+                                        <span>PayPal</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition-colors">
+                                    <input type="radio" name="paymentMethod" value="bank-transfer" class="mr-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-2xl">🏦</span>
+                                        <span>Bank Transfer</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="credit-card-fields">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Card Number *</label>
+                                <input type="text" name="cardNumber" class="form-input w-full px-4 py-3 rounded-lg" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date *</label>
+                                    <input type="text" name="expiryDate" class="form-input w-full px-4 py-3 rounded-lg" placeholder="MM/YY" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">CVV *</label>
+                                    <input type="text" name="cvv" class="form-input w-full px-4 py-3 rounded-lg" placeholder="123" required>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Cardholder Name *</label>
+                                <input type="text" name="cardholderName" class="form-input w-full px-4 py-3 rounded-lg" required>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="terms" class="mr-3" required>
+                            <label for="terms" class="text-sm text-gray-600">
+                                I agree to the <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button type="button" onclick="prevStep()" class="btn-secondary px-8 py-3 rounded-lg font-semibold">Previous</button>
+                            <button type="submit" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">
+                                <span id="submit-text">Complete Order</span>
+                                <div id="submit-loading" class="loading-spinner hidden inline-block ml-2"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-md w-full text-center p-8">
+            <div class="success-animation">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Order Successful!</h3>
+            <p class="text-gray-600 mb-6">Your order has been processed successfully. You will receive a confirmation email shortly.</p>
+            <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                <div class="text-sm text-gray-600">Order ID:</div>
+                <div id="order-id" class="font-mono font-bold text-blue-600">#PKG-2024-001</div>
+            </div>
+            <button onclick="closeSuccessModal()" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold w-full">Close</button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">📦</span>
+                    </div>
+                    <div>
+                        <div class="text-white font-bold text-lg">Mobile Package Management Service</div>
+                        <div class="text-gray-400 text-xs">Complete Package Solutions</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-8 text-sm">
+                    <a href="#services" class="text-gray-400 hover:text-white transition-colors">Services</a>
+                    <a href="#pricing" class="text-gray-400 hover:text-white transition-colors">Pricing</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Support</a>
+                </div>
+                
+                <div class="text-gray-400 text-xs text-center md:text-right">
+                    <p>&copy; 2024 Mobile Package Management Service. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        let currentService = '';
+        let orderData = {};
+        
+        // Service configurations
+        const serviceConfigs = {
+            'package-mailing': {
+                title: 'Package Mailing Service',
+                subtitle: 'Send your packages worldwide with tracking and insurance',
+                icon: '📮',
+                basePrice: 15.99,
+                fields: [
+                    { type: 'select', name: 'packageSize', label: 'Package Size', required: true, options: [
+                        { value: 'small', label: 'Small (up to 1 lb)', price: 0 },
+                        { value: 'medium', label: 'Medium (1-5 lbs)', price: 5 },
+                        { value: 'large', label: 'Large (5-20 lbs)', price: 15 },
+                        { value: 'extra-large', label: 'Extra Large (20+ lbs)', price: 30 }
+                    ]},
+                    { type: 'select', name: 'shippingSpeed', label: 'Shipping Speed', required: true, options: [
+                        { value: 'standard', label: 'Standard (5-7 days)', price: 0 },
+                        { value: 'express', label: 'Express (2-3 days)', price: 10 },
+                        { value: 'overnight', label: 'Overnight', price: 25 }
+                    ]},
+                    { type: 'checkbox', name: 'insurance', label: 'Add Insurance ($5)', price: 5 },
+                    { type: 'checkbox', name: 'signature', label: 'Signature Required ($3)', price: 3 },
+                    { type: 'text', name: 'recipientName', label: 'Recipient Name', required: true },
+                    { type: 'textarea', name: 'recipientAddress', label: 'Recipient Address', required: true },
+                    { type: 'textarea', name: 'packageDescription', label: 'Package Description', required: true }
+                ]
+            },
+            'virtual-mailbox': {
+                title: 'Virtual Mailbox Service',
+                subtitle: 'Get a prestigious business address with mail management',
+                icon: '📬',
+                basePrice: 29.99,
+                fields: [
+                    { type: 'select', name: 'plan', label: 'Mailbox Plan', required: true, options: [
+                        { value: 'basic', label: 'Basic - 20 pieces/month', price: 0 },
+                        { value: 'professional', label: 'Professional - 50 pieces/month', price: 20 },
+                        { value: 'business', label: 'Business - 100 pieces/month', price: 40 }
+                    ]},
+                    { type: 'select', name: 'location', label: 'Mailbox Location', required: true, options: [
+                        { value: 'ny', label: 'New York, NY', price: 0 },
+                        { value: 'la', label: 'Los Angeles, CA', price: 5 },
+                        { value: 'miami', label: 'Miami, FL', price: 5 },
+                        { value: 'chicago', label: 'Chicago, IL', price: 0 }
+                    ]},
+                    { type: 'checkbox', name: 'mailScanning', label: 'Mail Scanning Service ($10/month)', price: 10 },
+                    { type: 'checkbox', name: 'autoForwarding', label: 'Auto-Forwarding ($15/month)', price: 15 },
+                    { type: 'text', name: 'businessName', label: 'Business Name (Optional)' },
+                    { type: 'textarea', name: 'forwardingAddress', label: 'Forwarding Address (if applicable)' }
+                ]
+            },
+            'shipping-labels': {
+                title: 'Shipping Labels Purchase',
+                subtitle: 'Buy discounted shipping labels for all major carriers',
+                icon: '🏷️',
+                basePrice: 0,
+                fields: [
+                    { type: 'select', name: 'carrier', label: 'Shipping Carrier', required: true, options: [
+                        { value: 'usps', label: 'USPS', price: 0 },
+                        { value: 'ups', label: 'UPS', price: 0 },
+                        { value: 'fedex', label: 'FedEx', price: 0 },
+                        { value: 'dhl', label: 'DHL', price: 0 }
+                    ]},
+                    { type: 'select', name: 'serviceType', label: 'Service Type', required: true, options: [
+                        { value: 'ground', label: 'Ground', price: 8.99 },
+                        { value: 'priority', label: 'Priority', price: 12.99 },
+                        { value: 'express', label: 'Express', price: 24.99 },
+                        { value: 'overnight', label: 'Overnight', price: 39.99 }
+                    ]},
+                    { type: 'number', name: 'quantity', label: 'Number of Labels', required: true, min: 1, max: 100 },
+                    { type: 'text', name: 'fromName', label: 'From Name', required: true },
+                    { type: 'textarea', name: 'fromAddress', label: 'From Address', required: true },
+                    { type: 'text', name: 'toName', label: 'To Name', required: true },
+                    { type: 'textarea', name: 'toAddress', label: 'To Address', required: true }
+                ]
+            },
+            'mail-transfer': {
+                title: 'Mail Transfer Service',
+                subtitle: 'Forward your mail to any address worldwide',
+                icon: '📤',
+                basePrice: 19.99,
+                fields: [
+                    { type: 'select', name: 'frequency', label: 'Transfer Frequency', required: true, options: [
+                        { value: 'weekly', label: 'Weekly', price: 0 },
+                        { value: 'biweekly', label: 'Bi-weekly', price: -5 },
+                        { value: 'monthly', label: 'Monthly', price: -10 }
+                    ]},
+                    { type: 'select', name: 'destination', label: 'Destination', required: true, options: [
+                        { value: 'domestic', label: 'Domestic (US)', price: 0 },
+                        { value: 'canada', label: 'Canada', price: 10 },
+                        { value: 'international', label: 'International', price: 25 }
+                    ]},
+                    { type: 'checkbox', name: 'sorting', label: 'Mail Sorting Service ($8)', price: 8 },
+                    { type: 'checkbox', name: 'scanning', label: 'Scan Important Mail ($12)', price: 12 },
+                    { type: 'text', name: 'currentAddress', label: 'Current Mail Address', required: true },
+                    { type: 'textarea', name: 'newAddress', label: 'New Forwarding Address', required: true },
+                    { type: 'date', name: 'startDate', label: 'Start Date', required: true }
+                ]
+            }
+        };
+        
+        // Open service modal
+        function openServiceModal(service) {
+            currentService = service;
+            const config = serviceConfigs[service];
+            
+            document.getElementById('modal-title').textContent = config.title;
+            document.getElementById('modal-subtitle').textContent = config.subtitle;
+            
+            generateServiceFields(config.fields);
+            resetSteps();
+            document.getElementById('service-modal').classList.add('active');
+        }
+        
+        // Generate service-specific fields
+        function generateServiceFields(fields) {
+            const container = document.getElementById('service-specific-fields');
+            container.innerHTML = '';
+            
+            fields.forEach(field => {
+                const fieldDiv = document.createElement('div');
+                fieldDiv.className = 'mb-4';
+                
+                let fieldHTML = `<label class="block text-sm font-medium text-gray-700 mb-2">${field.label}${field.required ? ' *' : ''}</label>`;
+                
+                switch (field.type) {
+                    case 'text':
+                        fieldHTML += `<input type="text" name="${field.name}" class="form-input w-full px-4 py-3 rounded-lg" ${field.required ? 'required' : ''}>`;
+                        break;
+                    case 'number':
+                        fieldHTML += `<input type="number" name="${field.name}" class="form-input w-full px-4 py-3 rounded-lg" min="${field.min || 0}" max="${field.max || ''}" ${field.required ? 'required' : ''}>`;
+                        break;
+                    case 'date':
+                        fieldHTML += `<input type="date" name="${field.name}" class="form-input w-full px-4 py-3 rounded-lg" ${field.required ? 'required' : ''}>`;
+                        break;
+                    case 'textarea':
+                        fieldHTML += `<textarea name="${field.name}" rows="3" class="form-input w-full px-4 py-3 rounded-lg" ${field.required ? 'required' : ''}></textarea>`;
+                        break;
+                    case 'select':
+                        fieldHTML += `<select name="${field.name}" class="form-input w-full px-4 py-3 rounded-lg" ${field.required ? 'required' : ''}>`;
+                        fieldHTML += `<option value="">Select ${field.label}</option>`;
+                        field.options.forEach(option => {
+                            fieldHTML += `<option value="${option.value}" data-price="${option.price || 0}">${option.label}</option>`;
+                        });
+                        fieldHTML += `</select>`;
+                        break;
+                    case 'checkbox':
+                        fieldHTML += `<label class="flex items-center"><input type="checkbox" name="${field.name}" class="mr-3" data-price="${field.price || 0}"> ${field.label}</label>`;
+                        break;
+                }
+                
+                fieldDiv.innerHTML = fieldHTML;
+                container.appendChild(fieldDiv);
+            });
+        }
+        
+        // Step navigation
+        function nextStep() {
+            if (currentStep === 1) {
+                if (validateServiceForm()) {
+                    currentStep = 2;
+                    updateStepDisplay();
+                }
+            } else if (currentStep === 2) {
+                if (validateCustomerForm()) {
+                    currentStep = 3;
+                    updateStepDisplay();
+                    generateOrderSummary();
+                }
+            }
+        }
+        
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepDisplay();
+            }
+        }
+        
+        function updateStepDisplay() {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(step => {
+                step.classList.add('hidden');
+            });
+            
+            // Show current step
+            document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+            
+            // Update step indicators
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    indicator.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    indicator.classList.add('active');
+                }
+            });
+        }
+        
+        function resetSteps() {
+            currentStep = 1;
+            updateStepDisplay();
+        }
+        
+        // Form validation
+        function validateServiceForm() {
+            const form = document.getElementById('service-form');
+            const formData = new FormData(form);
+            
+            // Check required fields
+            const requiredFields = form.querySelectorAll('[required]');
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    field.focus();
+                    showNotification('Please fill in all required fields', 'error');
+                    return false;
+                }
+            }
+            
+            // Store service data
+            orderData.service = currentService;
+            orderData.serviceData = Object.fromEntries(formData);
+            
+            return true;
+        }
+        
+        function validateCustomerForm() {
+            const form = document.getElementById('customer-form');
+            const formData = new FormData(form);
+            
+            // Check required fields
+            const requiredFields = form.querySelectorAll('[required]');
+            for (let field of requiredFields) {
+                if (!field.value.trim()) {
+                    field.focus();
+                    showNotification('Please fill in all required fields', 'error');
+                    return false;
+                }
+            }
+            
+            // Store customer data
+            orderData.customer = Object.fromEntries(formData);
+            
+            return true;
+        }
+        
+        // Generate order summary
+        function generateOrderSummary() {
+            const config = serviceConfigs[currentService];
+            const summaryContainer = document.getElementById('order-summary');
+            let total = config.basePrice;
+            
+            summaryContainer.innerHTML = `
+                <div class="flex justify-between">
+                    <span>${config.title}</span>
+                    <span>$${config.basePrice.toFixed(2)}</span>
+                </div>
+            `;
+            
+            // Add service-specific pricing
+            const serviceData = orderData.serviceData;
+            
+            // Handle select fields with pricing
+            config.fields.forEach(field => {
+                if (field.type === 'select' && field.options && serviceData[field.name]) {
+                    const selectedOption = field.options.find(opt => opt.value === serviceData[field.name]);
+                    if (selectedOption && selectedOption.price > 0) {
+                        total += selectedOption.price;
+                        summaryContainer.innerHTML += `
+                            <div class="flex justify-between">
+                                <span>${selectedOption.label}</span>
+                                <span>$${selectedOption.price.toFixed(2)}</span>
+                            </div>
+                        `;
+                    }
+                }
+                
+                // Handle checkboxes with pricing
+                if (field.type === 'checkbox' && serviceData[field.name] && field.price) {
+                    total += field.price;
+                    summaryContainer.innerHTML += `
+                        <div class="flex justify-between">
+                            <span>${field.label}</span>
+                            <span>$${field.price.toFixed(2)}</span>
+                        </div>
+                    `;
+                }
+                
+                // Handle quantity-based pricing
+                if (field.name === 'quantity' && serviceData[field.name]) {
+                    const quantity = parseInt(serviceData[field.name]);
+                    const serviceTypeField = config.fields.find(f => f.name === 'serviceType');
+                    if (serviceTypeField && serviceData.serviceType) {
+                        const selectedService = serviceTypeField.options.find(opt => opt.value === serviceData.serviceType);
+                        if (selectedService) {
+                            const additionalCost = selectedService.price * (quantity - 1);
+                            if (additionalCost > 0) {
+                                total += additionalCost;
+                                summaryContainer.innerHTML += `
+                                    <div class="flex justify-between">
+                                        <span>Additional Labels (${quantity - 1})</span>
+                                        <span>$${additionalCost.toFixed(2)}</span>
+                                    </div>
+                                `;
+                            }
+                        }
+                    }
+                }
+            });
+            
+            document.getElementById('total-amount').textContent = `$${total.toFixed(2)}`;
+            orderData.total = total;
+        }
+        
+        // Payment form handling
+        document.getElementById('payment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submit-text');
+            const submitLoading = document.getElementById('submit-loading');
+            
+            // Show loading state
+            submitText.textContent = 'Processing...';
+            submitLoading.classList.remove('hidden');
+            submitBtn.disabled = true;
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                // Generate order ID
+                const orderId = `PKG-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 1000)).padStart(3, '0')}`;
+                document.getElementById('order-id').textContent = `#${orderId}`;
+                
+                // Close service modal and show success
+                closeModal();
+                document.getElementById('success-modal').classList.add('active');
+                
+                // Reset form
+                submitText.textContent = 'Complete Order';
+                submitLoading.classList.add('hidden');
+                submitBtn.disabled = false;
+                
+                // Reset order data
+                orderData = {};
+            }, 2000);
+        });
+        
+        // Modal controls
+        function closeModal() {
+            document.getElementById('service-modal').classList.remove('active');
+            resetSteps();
+        }
+        
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.remove('active');
+        }
+        
+        // Plan selection
+        function selectPlan(plan) {
+            showNotification(`${plan.charAt(0).toUpperCase() + plan.slice(1)} plan selected! Redirecting to signup...`, 'success');
+            setTimeout(() => {
+                openServiceModal('virtual-mailbox');
+            }, 1500);
+        }
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 px-6 py-4 rounded-lg shadow-lg z-50 transition-all duration-300 transform translate-x-full`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-green-500', 'text-white');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-500', 'text-white');
+            } else {
+                notification.classList.add('bg-blue-500', 'text-white');
+            }
+            
+            notification.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
+            this.reset();
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Fade in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                if (e.target.id === 'service-modal') {
+                    closeModal();
+                } else if (e.target.id === 'success-modal') {
+                    closeSuccessModal();
+                }
+            }
+        });
+        
+        // Payment method toggle
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'paymentMethod') {
+                const creditCardFields = document.getElementById('credit-card-fields');
+                if (e.target.value === 'credit-card') {
+                    creditCardFields.style.display = 'block';
+                } else {
+                    creditCardFields.style.display = 'none';
+                }
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add initial fade-in animations
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('visible');
+                    }, index * 100);
+                });
+            }, 500);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'964486a0a199d845',t:'MTc1MzM3MTczMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
+
+
+
